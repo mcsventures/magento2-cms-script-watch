@@ -1,0 +1,16 @@
+<!--@subject {{trans "CMS Script Watch: %count new suspicious script findings" count=$count}} @-->
+<!--@vars {
+"var count":"Findings in This Email",
+"var total":"New Findings Not Emailed Yet",
+"var lines":"Finding List"
+} @-->
+
+<p>{{trans "CMS Script Watch found script content in your Magento database that needs a look."}}</p>
+
+<p>{{trans "This email lists %count of %total new findings, highest severity first." count=$count total=$total}}</p>
+
+<p style="font-family: monospace; font-size: 12px;">{{var lines|escape|nl2br}}</p>
+
+<p>{{trans "Open Content > Elements > Script Watch in the admin to read each finding, mark it as reviewed or allowlist a domain you trust."}}</p>
+
+<p>{{trans "The module does not change or delete anything. If a script is not yours, remove it from the CMS block, CMS page or design configuration, check the database for triggers, change admin passwords and look for admin users you do not know."}}</p>

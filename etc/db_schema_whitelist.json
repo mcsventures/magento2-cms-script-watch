@@ -1,0 +1,34 @@
+{
+    "mconnect_cms_script_finding": {
+        "column": {
+            "finding_id": true,
+            "fingerprint": true,
+            "source_type": true,
+            "source_id": true,
+            "source_label": true,
+            "field": true,
+            "rule_code": true,
+            "severity": true,
+            "domain": true,
+            "snippet": true,
+            "detected_by": true,
+            "status": true,
+            "is_present": true,
+            "first_seen_at": true,
+            "last_seen_at": true,
+            "notified_at": true,
+            "reviewed_at": true,
+            "reviewed_by": true
+        },
+        "index": {
+            "MCONNECT_CMS_SCRIPT_FINDING_STATUS_SEVERITY": true,
+            "MCONNECT_CMS_SCRIPT_FINDING_LAST_SEEN_AT": true,
+            "MCONNECT_CMS_SCRIPT_FINDING_NOTIFIED_AT": true,
+            "MCONNECT_CMS_SCRIPT_FINDING_SOURCE_TYPE_SOURCE_ID": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "MCONNECT_CMS_SCRIPT_FINDING_FINGERPRINT": true
+        }
+    }
+}

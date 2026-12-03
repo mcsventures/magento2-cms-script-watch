@@ -1,0 +1,54 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <virtualType name="Mconnect\CmsScriptWatch\Logger\Handler" type="Magento\Framework\Logger\Handler\Base">
+        <arguments>
+            <argument name="fileName" xsi:type="string">/var/log/cms_script_watch.log</argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Mconnect\CmsScriptWatch\Logger" type="Magento\Framework\Logger\Monolog">
+        <arguments>
+            <argument name="name" xsi:type="string">cms_script_watch</argument>
+            <argument name="handlers" xsi:type="array">
+                <item name="file" xsi:type="object">Mconnect\CmsScriptWatch\Logger\Handler</item>
+            </argument>
+        </arguments>
+    </virtualType>
+    <type name="Mconnect\CmsScriptWatch\Model\Scanner">
+        <arguments>
+            <argument name="logger" xsi:type="object">Mconnect\CmsScriptWatch\Logger</argument>
+        </arguments>
+    </type>
+    <type name="Mconnect\CmsScriptWatch\Model\SaveWatcher">
+        <arguments>
+            <argument name="scanner" xsi:type="object">Mconnect\CmsScriptWatch\Model\Scanner\Proxy</argument>
+            <argument name="logger" xsi:type="object">Mconnect\CmsScriptWatch\Logger</argument>
+        </arguments>
+    </type>
+    <type name="Mconnect\CmsScriptWatch\Model\AlertSender">
+        <arguments>
+            <argument name="logger" xsi:type="object">Mconnect\CmsScriptWatch\Logger</argument>
+        </arguments>
+    </type>
+    <type name="Mconnect\CmsScriptWatch\Cron\Scan">
+        <arguments>
+            <argument name="logger" xsi:type="object">Mconnect\CmsScriptWatch\Logger</argument>
+        </arguments>
+    </type>
+    <type name="Mconnect\CmsScriptWatch\Cron\Purge">
+        <arguments>
+            <argument name="logger" xsi:type="object">Mconnect\CmsScriptWatch\Logger</argument>
+        </arguments>
+    </type>
+    <type name="Mconnect\CmsScriptWatch\Console\Command\ScanCommand">
+        <arguments>
+            <argument name="scanner" xsi:type="object">Mconnect\CmsScriptWatch\Model\Scanner\Proxy</argument>
+        </arguments>
+    </type>
+    <type name="Magento\Framework\Console\CommandListInterface">
+        <arguments>
+            <argument name="commands" xsi:type="array">
+                <item name="mconnectScriptWatchScan" xsi:type="object">Mconnect\CmsScriptWatch\Console\Command\ScanCommand</item>
+            </argument>
+        </arguments>
+    </type>
+</config>

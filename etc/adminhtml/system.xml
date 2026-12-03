@@ -1,0 +1,101 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <tab id="mconnect" translate="label" sortOrder="900">
+            <label>M-Connect Media</label>
+        </tab>
+        <section id="mconnect_cms_script_watch" translate="label" type="text" sortOrder="80" showInDefault="1" showInWebsite="0" showInStore="0">
+            <class>separator-top</class>
+            <label>CMS Script Watch</label>
+            <tab>mconnect</tab>
+            <resource>Mconnect_CmsScriptWatch::config</resource>
+            <group id="general" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="0" showInStore="0">
+                <label>General</label>
+                <field id="enabled" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Enabled</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>When set to No, the cron jobs and save checks do nothing and no email is sent. The module never changes CMS content, configuration or triggers.</comment>
+                </field>
+            </group>
+            <group id="scan" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="0" showInStore="0">
+                <label>Scheduled Scan</label>
+                <field id="enabled" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Enabled</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Hourly cron scan of CMS blocks, CMS pages, the config paths below, layout updates and database triggers.</comment>
+                </field>
+                <field id="config_paths" translate="label comment" type="textarea" sortOrder="20" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Config Paths to Scan</label>
+                    <comment>Comma or line separated core_config_data paths. Use % as a wildcard. design/% covers HTML Head scripts, Miscellaneous HTML in the footer and the copyright text.</comment>
+                </field>
+                <field id="allowed_domains" translate="label comment" type="textarea" sortOrder="30" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Allowed Script Domains</label>
+                    <comment>Comma or line separated host names. Subdomains are allowed too. Your store base URL hosts are always allowed. Scripts and iframes from any other host are reported.</comment>
+                </field>
+                <field id="layout_updates" translate="label" type="select" sortOrder="40" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Scan Layout Updates (layout_update table)</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="triggers" translate="label comment" type="select" sortOrder="50" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Check Database Triggers</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Reads information_schema.TRIGGERS for the Magento database. Magento's own indexer triggers are ignored.</comment>
+                </field>
+                <field id="batch_size" translate="label" type="text" sortOrder="60" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Rows per Batch</label>
+                    <validate>required-entry validate-digits validate-greater-than-zero</validate>
+                </field>
+                <field id="time_budget" translate="label comment" type="text" sortOrder="70" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Time Budget per Cron Run (Seconds)</label>
+                    <validate>required-entry validate-digits validate-greater-than-zero</validate>
+                    <comment>When the budget runs out, the next run continues where this one stopped.</comment>
+                </field>
+            </group>
+            <group id="save_watch" translate="label" type="text" sortOrder="30" showInDefault="1" showInWebsite="0" showInStore="0">
+                <label>Check on Save</label>
+                <field id="enabled" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Enabled</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Checks a CMS block, CMS page or config value right after it is saved and records findings at once. It never blocks the save.</comment>
+                </field>
+            </group>
+            <group id="alert" translate="label" type="text" sortOrder="40" showInDefault="1" showInWebsite="0" showInStore="0">
+                <label>Email Alert</label>
+                <field id="enabled" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Enabled</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>A cron job checks every 5 minutes and sends one email listing new findings, up to 50 per email.</comment>
+                </field>
+                <field id="recipients" translate="label comment" type="text" sortOrder="20" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Send Alerts To</label>
+                    <comment>Comma separated email addresses. Empty means the General Contact email.</comment>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="sender" translate="label" type="select" sortOrder="30" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Email Sender</label>
+                    <source_model>Magento\Config\Model\Config\Source\Email\Identity</source_model>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="min_severity" translate="label" type="select" sortOrder="40" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Email Findings From Severity</label>
+                    <source_model>Mconnect\CmsScriptWatch\Model\Config\Source\Severity</source_model>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+            </group>
+            <group id="log" translate="label" type="text" sortOrder="50" showInDefault="1" showInWebsite="0" showInStore="0">
+                <label>Findings History</label>
+                <field id="retention_days" translate="label comment" type="text" sortOrder="10" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Keep Reviewed and Resolved Findings For (Days)</label>
+                    <validate>required-entry validate-digits validate-greater-than-zero</validate>
+                    <comment>A daily cron job deletes findings that are marked reviewed or no longer present and were last seen before this. New findings that are still present are kept.</comment>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

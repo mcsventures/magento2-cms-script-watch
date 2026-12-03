@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="Mconnect_CmsScriptWatch::findings" title="Script Watch" translate="title" module="Mconnect_CmsScriptWatch" sortOrder="90" parent="Magento_Backend::content_elements" action="mconnect_scriptwatch/findings/index" resource="Mconnect_CmsScriptWatch::findings"/>
+    </menu>
+</config>

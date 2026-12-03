@@ -1,0 +1,43 @@
+<?xml version="1.0"?>
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="mconnect_cms_script_finding" resource="default" engine="innodb" comment="M-Connect CMS Script Watch Findings">
+        <column xsi:type="int" name="finding_id" unsigned="true" nullable="false" identity="true" comment="Finding ID"/>
+        <column xsi:type="char" name="fingerprint" nullable="false" length="64" default="" comment="SHA-256 Fingerprint"/>
+        <column xsi:type="varchar" name="source_type" nullable="false" length="32" default="" comment="Source Type"/>
+        <column xsi:type="varchar" name="source_id" nullable="false" length="255" default="" comment="Source ID"/>
+        <column xsi:type="varchar" name="source_label" nullable="false" length="255" default="" comment="Source Label"/>
+        <column xsi:type="varchar" name="field" nullable="false" length="64" default="" comment="Field"/>
+        <column xsi:type="varchar" name="rule_code" nullable="false" length="64" default="" comment="Rule Code"/>
+        <column xsi:type="smallint" name="severity" unsigned="true" nullable="false" identity="false" default="1" comment="1 Low 2 Medium 3 High"/>
+        <column xsi:type="varchar" name="domain" nullable="true" length="255" comment="Domain"/>
+        <column xsi:type="text" name="snippet" nullable="true" comment="Snippet"/>
+        <column xsi:type="varchar" name="detected_by" nullable="false" length="16" default="scan" comment="Detected By"/>
+        <column xsi:type="smallint" name="status" unsigned="true" nullable="false" identity="false" default="0" comment="0 New 1 Reviewed"/>
+        <column xsi:type="smallint" name="is_present" unsigned="true" nullable="false" identity="false" default="1" comment="Still Present"/>
+        <column xsi:type="timestamp" name="first_seen_at" on_update="false" nullable="false" default="CURRENT_TIMESTAMP" comment="First Seen At"/>
+        <column xsi:type="timestamp" name="last_seen_at" on_update="false" nullable="false" default="CURRENT_TIMESTAMP" comment="Last Seen At"/>
+        <column xsi:type="timestamp" name="notified_at" on_update="false" nullable="true" comment="Notified At"/>
+        <column xsi:type="timestamp" name="reviewed_at" on_update="false" nullable="true" comment="Reviewed At"/>
+        <column xsi:type="varchar" name="reviewed_by" nullable="true" length="255" comment="Reviewed By"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="finding_id"/>
+        </constraint>
+        <constraint xsi:type="unique" referenceId="MCONNECT_CMS_SCRIPT_FINDING_FINGERPRINT">
+            <column name="fingerprint"/>
+        </constraint>
+        <index referenceId="MCONNECT_CMS_SCRIPT_FINDING_STATUS_SEVERITY" indexType="btree">
+            <column name="status"/>
+            <column name="severity"/>
+        </index>
+        <index referenceId="MCONNECT_CMS_SCRIPT_FINDING_LAST_SEEN_AT" indexType="btree">
+            <column name="last_seen_at"/>
+        </index>
+        <index referenceId="MCONNECT_CMS_SCRIPT_FINDING_NOTIFIED_AT" indexType="btree">
+            <column name="notified_at"/>
+        </index>
+        <index referenceId="MCONNECT_CMS_SCRIPT_FINDING_SOURCE_TYPE_SOURCE_ID" indexType="btree">
+            <column name="source_type"/>
+            <column name="source_id"/>
+        </index>
+    </table>
+</schema>

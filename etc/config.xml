@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <mconnect_cms_script_watch>
+            <general>
+                <enabled>1</enabled>
+            </general>
+            <scan>
+                <enabled>1</enabled>
+                <config_paths>design/%</config_paths>
+                <allowed_domains>googletagmanager.com, google-analytics.com, gstatic.com, google.com, youtube.com, youtube-nocookie.com, vimeo.com</allowed_domains>
+                <layout_updates>1</layout_updates>
+                <triggers>1</triggers>
+                <batch_size>500</batch_size>
+                <time_budget>60</time_budget>
+            </scan>
+            <save_watch>
+                <enabled>1</enabled>
+            </save_watch>
+            <alert>
+                <enabled>1</enabled>
+                <recipients/>
+                <sender>general</sender>
+                <min_severity>2</min_severity>
+            </alert>
+            <log>
+                <retention_days>180</retention_days>
+            </log>
+        </mconnect_cms_script_watch>
+    </default>
+</config>

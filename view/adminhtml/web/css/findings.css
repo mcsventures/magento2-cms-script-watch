@@ -1,0 +1,10 @@
+.mcsw-grid { table-layout: fixed; width: 100%; }
+.mcsw-grid th, .mcsw-grid td { overflow-wrap: anywhere; word-break: break-word; }
+.mcsw-grid .mcsw-col-check { width: 36px; }
+.mcsw-grid .mcsw-col-severity { width: 76px; }
+.mcsw-grid .mcsw-col-snippet { width: 24%; }
+.mcsw-grid .mcsw-col-date { width: 84px; }
+.mcsw-grid .mcsw-col-small { width: 70px; }
+.mcsw-grid .mcsw-col-actions { width: 118px; }
+.mcsw-grid td code { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 1.1rem; }
+.mcsw-grid .mcsw-col-actions button, .mcsw-grid td:last-child button { display: block; width: 100%; margin: 0 0 4px; padding-left: 4px; padding-right: 4px; white-space: normal; }

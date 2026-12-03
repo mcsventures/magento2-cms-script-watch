@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Event/etc/events.xsd">
+    <event name="cms_block_save_after">
+        <observer name="mconnect_cmsscriptwatch_block_save" instance="Mconnect\CmsScriptWatch\Observer\CmsBlockSave"/>
+    </event>
+    <event name="cms_page_save_after">
+        <observer name="mconnect_cmsscriptwatch_page_save" instance="Mconnect\CmsScriptWatch\Observer\CmsPageSave"/>
+    </event>
+    <event name="config_data_save_after">
+        <observer name="mconnect_cmsscriptwatch_config_save" instance="Mconnect\CmsScriptWatch\Observer\ConfigSave"/>
+    </event>
+</config>

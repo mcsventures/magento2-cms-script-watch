@@ -1,0 +1,199 @@
+<?php
+/** @var \Magento\Backend\Block\Template $block */
+/** @var \Magento\Framework\Escaper $escaper */
+/** @var \Magento\Framework\View\Helper\SecureHtmlRenderer $secureRenderer */
+/** @var \Mconnect\CmsScriptWatch\ViewModel\Findings $viewModel */
+$viewModel = $block->getData('view_model');
+$filters = $viewModel->getFilters();
+$page = $viewModel->getCurrentPage();
+$lastPage = $viewModel->getLastPage();
+$total = $viewModel->getTotal();
+$rows = $viewModel->getRows();
+$canManage = $viewModel->canManage();
+$counts = $viewModel->getOpenCounts();
+$formKey = $block->getFormKey();
+?>
+<?php if (!$viewModel->isModuleEnabled()): ?>
+    <div class="message message-warning">
+        <div><?= $escaper->escapeHtml(__('CMS Script Watch is disabled. Cron scans, save checks and emails are off. Enable it in Stores > Configuration > M-Connect Media > CMS Script Watch.')) ?></div>
+    </div>
+<?php endif; ?>
+
+<div class="admin__data-grid-header">
+    <p>
+        <strong><?= $escaper->escapeHtml(__('Last complete scan:')) ?></strong>
+        <?= $escaper->escapeHtml($viewModel->getLastFullScan()) ?>
+        &nbsp;|&nbsp;
+        <strong><?= $escaper->escapeHtml(__('Open findings:')) ?></strong>
+        <?= $escaper->escapeHtml(__('High %1, Medium %2, Low %3', $counts[3], $counts[2], $counts[1])) ?>
+        &nbsp;|&nbsp;
+        <a href="<?= $escaper->escapeUrl($viewModel->getSettingsUrl()) ?>"><?= $escaper->escapeHtml(__('Settings')) ?></a>
+    </p>
+    <?php if ($canManage): ?>
+        <form method="post" action="<?= $escaper->escapeUrl($viewModel->getActionUrl('scan')) ?>"
+              class="mcsw-confirm" data-confirm="<?= $escaper->escapeHtmlAttr(__('Run the scan now? It runs for up to 20 seconds and the cron job continues the rest.')) ?>">
+            <input type="hidden" name="form_key" value="<?= $escaper->escapeHtmlAttr($formKey) ?>"/>
+            <button type="submit" class="action-secondary"><span><?= $escaper->escapeHtml(__('Scan Now')) ?></span></button>
+        </form>
+    <?php endif; ?>
+
+    <form method="get" action="<?= $escaper->escapeUrl($viewModel->getIndexUrl()) ?>" class="mcsw-filters">
+        <label><?= $escaper->escapeHtml(__('Status')) ?>
+            <select name="status" class="admin__control-select">
+                <?php foreach (['new' => __('New'), 'reviewed' => __('Reviewed'), 'all' => __('All')] as $value => $label): ?>
+                    <option value="<?= $escaper->escapeHtmlAttr($value) ?>"<?= $filters['status'] === $value ? ' selected="selected"' : '' ?>><?= $escaper->escapeHtml($label) ?></option>
+                <?php endforeach; ?>
+            </select>
+        </label>
+        <label><?= $escaper->escapeHtml(__('Severity')) ?>
+            <select name="severity" class="admin__control-select">
+                <?php foreach (['1' => __('All'), '2' => __('Medium and High'), '3' => __('High only')] as $value => $label): ?>
+                    <option value="<?= $escaper->escapeHtmlAttr((string)$value) ?>"<?= $filters['severity'] === (string)$value ? ' selected="selected"' : '' ?>><?= $escaper->escapeHtml($label) ?></option>
+                <?php endforeach; ?>
+            </select>
+        </label>
+        <label><?= $escaper->escapeHtml(__('Source')) ?>
+            <select name="source" class="admin__control-select">
+                <option value=""><?= $escaper->escapeHtml(__('All')) ?></option>
+                <?php foreach ($viewModel->getSourceOptions() as $value => $label): ?>
+                    <option value="<?= $escaper->escapeHtmlAttr($value) ?>"<?= $filters['source'] === $value ? ' selected="selected"' : '' ?>><?= $escaper->escapeHtml(__($label)) ?></option>
+                <?php endforeach; ?>
+            </select>
+        </label>
+        <label><?= $escaper->escapeHtml(__('Present')) ?>
+            <select name="present" class="admin__control-select">
+                <?php foreach (['' => __('All'), '1' => __('Still present'), '0' => __('Gone')] as $value => $label): ?>
+                    <option value="<?= $escaper->escapeHtmlAttr((string)$value) ?>"<?= $filters['present'] === (string)$value ? ' selected="selected"' : '' ?>><?= $escaper->escapeHtml($label) ?></option>
+                <?php endforeach; ?>
+            </select>
+        </label>
+        <button type="submit" class="action-default"><span><?= $escaper->escapeHtml(__('Apply Filters')) ?></span></button>
+        &nbsp;<?= $escaper->escapeHtml(__('%1 records', $total)) ?>
+    </form>
+</div>
+
+<form method="post" id="mcsw-mass-form" action="<?= $escaper->escapeUrl($viewModel->getActionUrl('review')) ?>"
+      class="mcsw-confirm" data-confirm="<?= $escaper->escapeHtmlAttr(__('Mark the selected findings as reviewed?')) ?>">
+    <input type="hidden" name="form_key" value="<?= $escaper->escapeHtmlAttr($formKey) ?>"/>
+    <?php if ($canManage && $total): ?>
+        <p><button type="submit" class="action-default"><span><?= $escaper->escapeHtml(__('Mark Selected as Reviewed')) ?></span></button></p>
+    <?php endif; ?>
+    <div class="admin__data-grid-wrap">
+        <table class="data-grid mcsw-grid">
+            <thead>
+            <tr>
+                <th class="data-grid-th mcsw-col-check"></th>
+                <th class="data-grid-th mcsw-col-severity"><?= $escaper->escapeHtml(__('Severity')) ?></th>
+                <th class="data-grid-th"><?= $escaper->escapeHtml(__('Source')) ?></th>
+                <th class="data-grid-th"><?= $escaper->escapeHtml(__('Field')) ?></th>
+                <th class="data-grid-th"><?= $escaper->escapeHtml(__('Rule')) ?></th>
+                <th class="data-grid-th"><?= $escaper->escapeHtml(__('Domain')) ?></th>
+                <th class="data-grid-th mcsw-col-snippet"><?= $escaper->escapeHtml(__('Snippet')) ?></th>
+                <th class="data-grid-th mcsw-col-small"><?= $escaper->escapeHtml(__('Detected By')) ?></th>
+                <th class="data-grid-th mcsw-col-date"><?= $escaper->escapeHtml(__('First Seen')) ?></th>
+                <th class="data-grid-th mcsw-col-date"><?= $escaper->escapeHtml(__('Last Seen')) ?></th>
+                <th class="data-grid-th mcsw-col-small"><?= $escaper->escapeHtml(__('Present')) ?></th>
+                <th class="data-grid-th"><?= $escaper->escapeHtml(__('Status')) ?></th>
+                <th class="data-grid-th mcsw-col-actions"><?= $escaper->escapeHtml(__('Actions')) ?></th>
+            </tr>
+            </thead>
+            <tbody>
+            <?php if (!$total): ?>
+                <tr class="data-grid-tr-no-data">
+                    <td class="empty-text" colspan="13"><?= $escaper->escapeHtml(__('No findings match these filters.')) ?></td>
+                </tr>
+            <?php else: ?>
+                <?php foreach ($rows as $row): ?>
+                    <?php
+                    $id = (int)$row->getData('finding_id');
+                    $type = (string)$row->getData('source_type');
+                    $sourceId = (string)$row->getData('source_id');
+                    $sourceUrl = $viewModel->getSourceUrl($type, $sourceId);
+                    $severity = (int)$row->getData('severity');
+                    $isNew = (int)$row->getData('status') === 0;
+                    $domain = (string)$row->getData('domain');
+                    ?>
+                    <tr>
+                        <td>
+                            <?php if ($canManage && $isNew): ?>
+                                <input type="checkbox" name="ids[]" value="<?= $escaper->escapeHtmlAttr((string)$id) ?>" class="admin__control-checkbox" id="mcsw-id-<?= $id ?>"/>
+                                <label for="mcsw-id-<?= $id ?>"></label>
+                            <?php endif; ?>
+                        </td>
+                        <td><span class="<?= $escaper->escapeHtmlAttr($viewModel->getSeverityClass($severity)) ?>"><span><?= $escaper->escapeHtml(__($viewModel->getSeverityLabel($severity))) ?></span></span></td>
+                        <td>
+                            <?= $escaper->escapeHtml(__($viewModel->getSourceLabel($type))) ?> #<?= $escaper->escapeHtml($sourceId) ?><br/>
+                            <?php if ($sourceUrl !== ''): ?>
+                                <a href="<?= $escaper->escapeUrl($sourceUrl) ?>"><?= $escaper->escapeHtml((string)$row->getData('source_label')) ?></a>
+                            <?php else: ?>
+                                <?= $escaper->escapeHtml((string)$row->getData('source_label')) ?>
+                            <?php endif; ?>
+                        </td>
+                        <td><?= $escaper->escapeHtml((string)$row->getData('field')) ?></td>
+                        <td><?= $escaper->escapeHtml((string)$row->getData('rule_code')) ?></td>
+                        <td><?= $escaper->escapeHtml($domain) ?></td>
+                        <td><code><?= $escaper->escapeHtml(mb_strcut((string)$row->getData('snippet'), 0, 300, 'UTF-8')) ?></code></td>
+                        <td><?= $escaper->escapeHtml((string)$row->getData('detected_by')) ?></td>
+                        <td><?= $escaper->escapeHtml($viewModel->formatDate($row->getData('first_seen_at'))) ?></td>
+                        <td><?= $escaper->escapeHtml($viewModel->formatDate($row->getData('last_seen_at'))) ?></td>
+                        <td><?= $escaper->escapeHtml((int)$row->getData('is_present') === 1 ? __('Yes') : __('Gone')) ?></td>
+                        <td>
+                            <?php if ($isNew): ?>
+                                <?= $escaper->escapeHtml(__('New')) ?>
+                            <?php else: ?>
+                                <?= $escaper->escapeHtml(__('Reviewed by %1', (string)$row->getData('reviewed_by'))) ?>
+                            <?php endif; ?>
+                        </td>
+                        <td>
+                            <?php if ($canManage && $isNew): ?>
+                                <button type="submit" form="mcsw-review-<?= $id ?>" class="action-default"><span><?= $escaper->escapeHtml(__('Mark Reviewed')) ?></span></button>
+                            <?php endif; ?>
+                            <?php if ($canManage && $domain !== '' && in_array((string)$row->getData('rule_code'), ['external_script', 'external_iframe', 'base64_hidden_url'], true)): ?>
+                                <button type="submit" form="mcsw-allow-<?= $id ?>" class="action-default"><span><?= $escaper->escapeHtml(__('Allowlist Domain')) ?></span></button>
+                            <?php endif; ?>
+                        </td>
+                    </tr>
+                <?php endforeach; ?>
+            <?php endif; ?>
+            </tbody>
+        </table>
+    </div>
+</form>
+
+<?php if ($canManage && $total): ?>
+    <?php foreach ($rows as $row): ?>
+        <?php $id = (int)$row->getData('finding_id'); ?>
+        <form method="post" id="mcsw-review-<?= $id ?>" action="<?= $escaper->escapeUrl($viewModel->getActionUrl('review')) ?>"
+              class="mcsw-confirm" data-confirm="<?= $escaper->escapeHtmlAttr(__('Mark this finding as reviewed?')) ?>">
+            <input type="hidden" name="form_key" value="<?= $escaper->escapeHtmlAttr($formKey) ?>"/>
+            <input type="hidden" name="ids[]" value="<?= $escaper->escapeHtmlAttr((string)$id) ?>"/>
+        </form>
+        <?php if ((string)$row->getData('domain') !== ''): ?>
+            <form method="post" id="mcsw-allow-<?= $id ?>" action="<?= $escaper->escapeUrl($viewModel->getActionUrl('allowlist')) ?>"
+                  class="mcsw-confirm" data-confirm="<?= $escaper->escapeHtmlAttr(__('Allow scripts from %1 and its subdomains, and mark its findings as reviewed?', (string)$row->getData('domain'))) ?>">
+                <input type="hidden" name="form_key" value="<?= $escaper->escapeHtmlAttr($formKey) ?>"/>
+                <input type="hidden" name="id" value="<?= $escaper->escapeHtmlAttr((string)$id) ?>"/>
+            </form>
+        <?php endif; ?>
+    <?php endforeach; ?>
+<?php endif; ?>
+
+<?php if ($lastPage > 1): ?>
+    <div class="admin__data-grid-pager-wrap">
+        <?php if ($page > 1): ?>
+            <a href="<?= $escaper->escapeUrl($viewModel->getPageUrl(1)) ?>"><?= $escaper->escapeHtml(__('First')) ?></a>
+            &nbsp;<a href="<?= $escaper->escapeUrl($viewModel->getPageUrl($page - 1)) ?>"><?= $escaper->escapeHtml(__('Previous')) ?></a>
+        <?php endif; ?>
+        &nbsp;<?= $escaper->escapeHtml(__('Page %1 of %2', $page, $lastPage)) ?>&nbsp;
+        <?php if ($page < $lastPage): ?>
+            <a href="<?= $escaper->escapeUrl($viewModel->getPageUrl($page + 1)) ?>"><?= $escaper->escapeHtml(__('Next')) ?></a>
+            &nbsp;<a href="<?= $escaper->escapeUrl($viewModel->getPageUrl($lastPage)) ?>"><?= $escaper->escapeHtml(__('Last')) ?></a>
+        <?php endif; ?>
+    </div>
+<?php endif; ?>
+
+<?= /* @noEscape */ $secureRenderer->renderEventListenerAsTag(
+    'onsubmit',
+    "if (this.id === 'mcsw-mass-form' && !this.querySelector('input[name=\"ids[]\"]:checked')) { alert('" . $escaper->escapeJs(__('Select at least one finding.')) . "'); return false; } return confirm(this.getAttribute('data-confirm'))",
+    'form.mcsw-confirm'
+) ?>

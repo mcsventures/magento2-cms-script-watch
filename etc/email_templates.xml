@@ -1,0 +1,4 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Email:etc/email_templates.xsd">
+    <template id="mconnect_cmsscriptwatch_findings" label="CMS Script Watch: New Findings" file="findings.html" type="html" module="Mconnect_CmsScriptWatch" area="adminhtml"/>
+</config>
