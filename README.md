@@ -32,16 +32,22 @@ Magento does not tell anyone when a script appears in any of these places.
 - **Cleanup.** A daily cron job deletes findings that are reviewed or gone and were last seen more than 180 days ago.
 
 <!-- mcm-screenshots:start -->
+## Video guide
+
+[![Cms Script Watch for Magento 2 video guide](docs/guide-poster.jpg)](docs/guide.mp4)
+
+Click the image to watch the video guide (MP4).
+
 ## Screenshots
 
-![Cms Script Watch for Magento 2: Findings grid](docs/findings-grid.png)
-*Findings grid*
+![Cms Script Watch for Magento 2: Script Watch findings, newest risks first](docs/findings-grid.png)
+*Script Watch findings, newest risks first* Every script, iframe or trigger from a host you did not allow is listed with where it sits, the rule it broke and a snippet. A block saved a minute ago already shows as High.
 
-![Cms Script Watch for Magento 2: Findings high only](docs/findings-high-only.png)
-*Findings high only*
+![Cms Script Watch for Magento 2: High findings that are still present](docs/findings-high-only.png)
+*High findings that are still present* Filter to High and still present to see what needs action today. Each row links to the block, page or config value, so you can remove the code or allowlist the domain.
 
-![Cms Script Watch for Magento 2: Settings](docs/settings.png)
-*Settings*
+![Cms Script Watch for Magento 2: Settings for scans, checks on save and alerts](docs/settings.png)
+*Settings for scans, checks on save and alerts* Choose which config paths to scan, which script domains you trust, whether database triggers are checked, and who gets an email when something new turns up.
 
 ![Cms Script Watch for Magento 2, step by step](docs/flow.gif)
 
