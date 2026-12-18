@@ -26,8 +26,10 @@ $formKey = $block->getFormKey();
         &nbsp;|&nbsp;
         <strong><?= $escaper->escapeHtml(__('Open findings:')) ?></strong>
         <?= $escaper->escapeHtml(__('High %1, Medium %2, Low %3', $counts[3], $counts[2], $counts[1])) ?>
-        &nbsp;|&nbsp;
-        <a href="<?= $escaper->escapeUrl($viewModel->getSettingsUrl()) ?>"><?= $escaper->escapeHtml(__('Settings')) ?></a>
+        <?php if ($viewModel->canConfigure()): ?>
+            &nbsp;|&nbsp;
+            <a href="<?= $escaper->escapeUrl($viewModel->getSettingsUrl()) ?>"><?= $escaper->escapeHtml(__('Settings')) ?></a>
+        <?php endif; ?>
     </p>
     <?php if ($canManage): ?>
         <form method="post" action="<?= $escaper->escapeUrl($viewModel->getActionUrl('scan')) ?>"
@@ -116,8 +118,8 @@ $formKey = $block->getFormKey();
                     <tr>
                         <td>
                             <?php if ($canManage && $isNew): ?>
-                                <input type="checkbox" name="ids[]" value="<?= $escaper->escapeHtmlAttr((string)$id) ?>" class="admin__control-checkbox" id="mcsw-id-<?= $id ?>"/>
-                                <label for="mcsw-id-<?= $id ?>"></label>
+                                <input type="checkbox" name="ids[]" value="<?= $escaper->escapeHtmlAttr((string)$id) ?>" class="admin__control-checkbox" id="mcsw-id-<?= $escaper->escapeHtmlAttr((string)$id) ?>"/>
+                                <label for="mcsw-id-<?= $escaper->escapeHtmlAttr((string)$id) ?>"></label>
                             <?php endif; ?>
                         </td>
                         <td><span class="<?= $escaper->escapeHtmlAttr($viewModel->getSeverityClass($severity)) ?>"><span><?= $escaper->escapeHtml(__($viewModel->getSeverityLabel($severity))) ?></span></span></td>
@@ -146,10 +148,10 @@ $formKey = $block->getFormKey();
                         </td>
                         <td>
                             <?php if ($canManage && $isNew): ?>
-                                <button type="submit" form="mcsw-review-<?= $id ?>" class="action-default"><span><?= $escaper->escapeHtml(__('Mark Reviewed')) ?></span></button>
+                                <button type="submit" form="mcsw-review-<?= $escaper->escapeHtmlAttr((string)$id) ?>" class="action-default"><span><?= $escaper->escapeHtml(__('Mark Reviewed')) ?></span></button>
                             <?php endif; ?>
                             <?php if ($canManage && $domain !== '' && in_array((string)$row->getData('rule_code'), ['external_script', 'external_iframe', 'base64_hidden_url'], true)): ?>
-                                <button type="submit" form="mcsw-allow-<?= $id ?>" class="action-default"><span><?= $escaper->escapeHtml(__('Allowlist Domain')) ?></span></button>
+                                <button type="submit" form="mcsw-allow-<?= $escaper->escapeHtmlAttr((string)$id) ?>" class="action-default"><span><?= $escaper->escapeHtml(__('Allowlist Domain')) ?></span></button>
                             <?php endif; ?>
                         </td>
                     </tr>
@@ -163,13 +165,13 @@ $formKey = $block->getFormKey();
 <?php if ($canManage && $total): ?>
     <?php foreach ($rows as $row): ?>
         <?php $id = (int)$row->getData('finding_id'); ?>
-        <form method="post" id="mcsw-review-<?= $id ?>" action="<?= $escaper->escapeUrl($viewModel->getActionUrl('review')) ?>"
+        <form method="post" id="mcsw-review-<?= $escaper->escapeHtmlAttr((string)$id) ?>" action="<?= $escaper->escapeUrl($viewModel->getActionUrl('review')) ?>"
               class="mcsw-confirm" data-confirm="<?= $escaper->escapeHtmlAttr(__('Mark this finding as reviewed?')) ?>">
             <input type="hidden" name="form_key" value="<?= $escaper->escapeHtmlAttr($formKey) ?>"/>
             <input type="hidden" name="ids[]" value="<?= $escaper->escapeHtmlAttr((string)$id) ?>"/>
         </form>
         <?php if ((string)$row->getData('domain') !== ''): ?>
-            <form method="post" id="mcsw-allow-<?= $id ?>" action="<?= $escaper->escapeUrl($viewModel->getActionUrl('allowlist')) ?>"
+            <form method="post" id="mcsw-allow-<?= $escaper->escapeHtmlAttr((string)$id) ?>" action="<?= $escaper->escapeUrl($viewModel->getActionUrl('allowlist')) ?>"
                   class="mcsw-confirm" data-confirm="<?= $escaper->escapeHtmlAttr(__('Allow scripts from %1 and its subdomains, and mark its findings as reviewed?', (string)$row->getData('domain'))) ?>">
                 <input type="hidden" name="form_key" value="<?= $escaper->escapeHtmlAttr($formKey) ?>"/>
                 <input type="hidden" name="id" value="<?= $escaper->escapeHtmlAttr((string)$id) ?>"/>

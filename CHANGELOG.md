@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.1 - 2026-12-18
+- The findings page now escapes the finding id in every id, for and form attribute. The page looks and works the same.
+- The Settings link on the findings page shows only for admin users who may open the module settings.
+- A source link (CMS block, CMS page, design configuration, widgets) shows only when the admin user may open that page. Otherwise the name is shown as plain text.
+
 ## 1.0.0 - 2026-12-10
 - First release.
 - Hourly cron scan of `cms_block`, `cms_page` (content and layout update XML), `core_config_data` paths matching `design/%` (configurable), `layout_update.xml` and the database triggers in `information_schema.TRIGGERS`. Runs in batches of 500 rows with a 60 second time budget and resumes on the next run.

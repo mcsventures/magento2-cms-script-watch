@@ -85,6 +85,11 @@ class Findings implements ArgumentInterface
         return $this->authorization->isAllowed('Mconnect_CmsScriptWatch::manage');
     }
 
+    public function canConfigure(): bool
+    {
+        return $this->authorization->isAllowed('Mconnect_CmsScriptWatch::config');
+    }
+
     public function getLastFullScan(): string
     {
         $value = $this->scanner->getLastFullScan();
@@ -200,17 +205,16 @@ class Findings implements ArgumentInterface
      */
     public function getSourceUrl(string $type, string $id): string
     {
-        switch ($type) {
-            case Scanner::SOURCE_BLOCK:
-                return $this->urlBuilder->getUrl('cms/block/edit', ['block_id' => (int)$id]);
-            case Scanner::SOURCE_PAGE:
-                return $this->urlBuilder->getUrl('cms/page/edit', ['page_id' => (int)$id]);
-            case Scanner::SOURCE_CONFIG:
-                return $this->urlBuilder->getUrl('theme/design_config/index');
-            case Scanner::SOURCE_LAYOUT:
-                return $this->urlBuilder->getUrl('adminhtml/widget_instance/index');
+        $links = [
+            Scanner::SOURCE_BLOCK => ['Magento_Cms::block', 'cms/block/edit', ['block_id' => (int)$id]],
+            Scanner::SOURCE_PAGE => ['Magento_Cms::save', 'cms/page/edit', ['page_id' => (int)$id]],
+            Scanner::SOURCE_CONFIG => ['Magento_Config::config_design', 'theme/design_config/index', []],
+            Scanner::SOURCE_LAYOUT => ['Magento_Widget::widget_instance', 'adminhtml/widget_instance/index', []],
+        ];
+        if (!isset($links[$type]) || !$this->authorization->isAllowed($links[$type][0])) {
+            return '';
         }
-        return '';
+        return $this->urlBuilder->getUrl($links[$type][1], $links[$type][2]);
     }
 
     public function formatDate(?string $utc): string

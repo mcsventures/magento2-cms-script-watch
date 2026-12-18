@@ -3,7 +3,7 @@
     "description": "Scans Magento 2 CMS blocks, CMS pages, design configuration, layout updates and database triggers for injected skimmer and loader scripts, and emails the admin. Read-only.",
     "type": "magento2-module",
     "license": "MIT",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "keywords": ["magento", "magento2", "security", "malware", "cms", "skimmer"],
     "homepage": "https://www.mconnectmedia.com",
     "require": {
